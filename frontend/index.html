@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Furniture Design Studio - Sistema de diseño de muebles con IA usando el patrón Abstract Factory">
+    <title>Furniture Design Studio | AI-Powered Abstract Factory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Partículas de fondo animadas               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Navbar                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="2" y="20" width="28" height="3" rx="1.5" fill="#B3B3B3"/>
+                    <rect x="5" y="23" width="3" height="7" rx="1" fill="#848484"/>
+                    <rect x="24" y="23" width="3" height="7" rx="1" fill="#848484"/>
+                    <rect x="8" y="12" width="16" height="8" rx="2" fill="#565656"/>
+                    <rect x="12" y="4" width="8" height="8" rx="4" fill="#2B2B2B"/>
+                    <circle cx="16" cy="8" r="2" fill="#B3B3B3"/>
+                </svg>
+            </div>
+            <span class="nav-title">Furniture Design Studio</span>
+        </div>
+        <div class="nav-badge">
+            <span class="badge-dot"></span>
+            <span>AI Powered</span>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Hero Section                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span class="tag-icon">◆</span>
+                Abstract Factory Pattern + Inteligencia Artificial
+            </div>
+            <h1 class="hero-title">
+                Diseña tu espacio
+                <span class="hero-highlight">con inteligencia</span>
+            </h1>
+            <p class="hero-subtitle">
+                Un agente de IA analiza tus necesidades y selecciona automáticamente 
+                la familia de muebles perfecta usando el patrón <strong>Abstract Factory</strong>.
+                No es un chatbot — es un sistema de decisión inteligente.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Estilos</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Productos</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">1</span>
+                    <span class="stat-label">Agente IA</span>
+                </div>
+            </div>
+            <a href="#designer" class="hero-cta">
+                <span>Comenzar Diseño</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3L17 10L10 17M17 10H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="pattern-diagram">
+                <div class="diagram-node diagram-factory">
+                    <span class="node-icon">🏭</span>
+                    <span class="node-label">FurnitureFactory</span>
+                    <span class="node-type">«interface»</span>
+                </div>
+                <div class="diagram-lines">
+                    <div class="diagram-line line-1"></div>
+                    <div class="diagram-line line-2"></div>
+                    <div class="diagram-line line-3"></div>
+                </div>
+                <div class="diagram-children">
+                    <div class="diagram-node diagram-modern">
+                        <span class="node-icon">✦</span>
+                        <span class="node-label">Moderno</span>
+                    </div>
+                    <div class="diagram-node diagram-rustic">
+                        <span class="node-icon">🌿</span>
+                        <span class="node-label">Rústico</span>
+                    </div>
+                    <div class="diagram-node diagram-industrial">
+                        <span class="node-icon">⚙</span>
+                        <span class="node-label">Industrial</span>
+                    </div>
+                </div>
+                <div class="diagram-ai-badge">
+                    <span>🤖 AI Agent selecciona</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Estilos Preview Section                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="styles-section" id="styles">
+        <div class="section-header">
+            <span class="section-tag">Fábricas Concretas</span>
+            <h2 class="section-title">Tres familias de diseño</h2>
+            <p class="section-desc">Cada fábrica produce una familia coherente de muebles: Silla, Mesa y Lámpara</p>
+        </div>
+        <div class="styles-grid" id="stylesGrid">
+            <!-- Se llenan dinámicamente desde JS -->
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Designer Form Section                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="designer-section" id="designer">
+        <div class="section-header">
+            <span class="section-tag">Agente IA de Diseño</span>
+            <h2 class="section-title">Describe tu espacio ideal</h2>
+            <p class="section-desc">El agente de IA analizará tus requisitos y seleccionará la fábrica más adecuada</p>
+        </div>
+
+        <div class="designer-container">
+            <form class="design-form" id="designForm">
+                <!-- Tipo de Espacio -->
+                <div class="form-group">
+                    <label class="form-label" for="tipoEspacio">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M2 6L9 2L16 6V14L9 18L2 14V6Z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        Tipo de Espacio
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="tipoEspacio" name="tipoEspacio" required>
+                            <option value="" disabled selected>Selecciona el tipo de espacio...</option>
+                            <option value="sala de estar">🛋️ Sala de Estar</option>
+                            <option value="oficina en casa">💼 Oficina en Casa</option>
+                            <option value="comedor">🍽️ Comedor</option>
+                            <option value="dormitorio">🛏️ Dormitorio</option>
+                            <option value="estudio creativo">🎨 Estudio Creativo</option>
+                            <option value="terraza cubierta">🌿 Terraza Cubierta</option>
+                            <option value="loft abierto">🏙️ Loft Abierto</option>
+                            <option value="cafetería">☕ Cafetería</option>
+                        </select>
+                        <svg class="select-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Presupuesto -->
+                <div class="form-group">
+                    <label class="form-label" for="presupuesto">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M9 5V13M7 7H11M7 11H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        Presupuesto
+                    </label>
+                    <div class="radio-group" id="presupuesto">
+                        <label class="radio-card" for="pres-bajo">
+                            <input type="radio" name="presupuesto" id="pres-bajo" value="bajo" required>
+                            <div class="radio-content">
+                                <span class="radio-icon">💰</span>
+                                <span class="radio-title">Bajo</span>
+                                <span class="radio-desc">$500 - $1,000</span>
+                            </div>
+                        </label>
+                        <label class="radio-card" for="pres-medio">
+                            <input type="radio" name="presupuesto" id="pres-medio" value="medio">
+                            <div class="radio-content">
+                                <span class="radio-icon">💰💰</span>
+                                <span class="radio-title">Medio</span>
+                                <span class="radio-desc">$1,000 - $2,500</span>
+                            </div>
+                        </label>
+                        <label class="radio-card" for="pres-alto">
+                            <input type="radio" name="presupuesto" id="pres-alto" value="alto">
+                            <div class="radio-content">
+                                <span class="radio-icon">💰💰💰</span>
+                                <span class="radio-title">Alto</span>
+                                <span class="radio-desc">$2,500+</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ambiente -->
+                <div class="form-group">
+                    <label class="form-label" for="ambiente">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 2L11 7H16L12 10L13.5 15L9 12L4.5 15L6 10L2 7H7L9 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        Ambiente Deseado
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="ambiente" name="ambiente" required>
+                            <option value="" disabled selected>Selecciona el ambiente...</option>
+                            <option value="minimalista y elegante">✨ Minimalista y Elegante</option>
+                            <option value="cálido y acogedor">🔥 Cálido y Acogedor</option>
+                            <option value="urbano y audaz">🏙️ Urbano y Audaz</option>
+                            <option value="sofisticado y lujoso">👑 Sofisticado y Lujoso</option>
+                            <option value="natural y orgánico">🌱 Natural y Orgánico</option>
+                            <option value="profesional y funcional">📐 Profesional y Funcional</option>
+                            <option value="vintage y con carácter">🎭 Vintage y con Carácter</option>
+                            <option value="contemporáneo y fresco">💎 Contemporáneo y Fresco</option>
+                        </select>
+                        <svg class="select-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Configuración Groq API Key (Opcional) -->
+                <div class="form-group">
+                    <div class="api-key-toggle" id="apiKeyToggle">
+                        <span class="api-key-label">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M9 9L14 14M11.5 11.5L13.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Groq API Key (Opcional si está configurada en entorno)
+                        </span>
+                        <svg class="toggle-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="api-key-container" id="apiKeyContainer">
+                        <input type="password" id="groqApiKey" placeholder="gsk_... (opcional)" class="api-key-input">
+                        <span class="api-key-hint">Si dejas este campo vacío, se usará la clave del servidor o el motor heurístico integrado.</span>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Invocar Agente IA
+                    </span>
+                    <span class="btn-loading" style="display:none;">
+                        <div class="spinner"></div>
+                        La IA está analizando...
+                    </span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Resultado de la IA                          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="section-header">
+            <span class="section-tag" id="resultTag">Resultado del Agente IA</span>
+            <h2 class="section-title" id="resultTitle">Diseño Generado</h2>
+            <p class="section-desc" id="resultReason">-</p>
+        </div>
+
+        <!-- AI Decision Card -->
+        <div class="ai-decision-card" id="aiDecision">
+            <div class="decision-header">
+                <div class="decision-icon">🤖</div>
+                <div class="decision-info">
+                    <h3>Decisión del Agente IA</h3>
+                    <p id="decisionStyle">-</p>
+                </div>
+            </div>
+            <div class="decision-reason" id="decisionReason">-</div>
+            <div class="decision-meta">
+                <span class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor"/><path d="M7 4V7L9 9" stroke="currentColor" stroke-linecap="round"/></svg>
+                    Modelo: llama-3.3-70b-versatile
+                </span>
+                <span class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M7 2V12" stroke="currentColor" stroke-linecap="round"/></svg>
+                    Proveedor: Groq API
+                </span>
+            </div>
+        </div>
+
+        <!-- Furniture Cards -->
+        <div class="furniture-grid" id="furnitureGrid">
+            <!-- Se llenan dinámicamente -->
+        </div>
+
+        <!-- Total Price -->
+        <div class="total-card" id="totalCard">
+            <div class="total-label">Precio Total del Conjunto</div>
+            <div class="total-price" id="totalPrice">$0.00</div>
+        </div>
+
+        <!-- New Design Button -->
+        <div class="new-design-wrap">
+            <button class="new-design-btn" id="newDesignBtn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M17 3L3 17M3 3L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Nuevo Diseño
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Diagrama del Patrón                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="pattern-section" id="pattern">
+        <div class="section-header">
+            <span class="section-tag">Arquitectura</span>
+            <h2 class="section-title">Patrón Abstract Factory</h2>
+            <p class="section-desc">Diagrama de clases del sistema implementado en Java</p>
+        </div>
+        <div class="pattern-visual">
+            <div class="uml-diagram">
+                <!-- Interfaces Row -->
+                <div class="uml-row uml-interfaces">
+                    <div class="uml-box uml-interface">
+                        <div class="uml-stereotype">«interface»</div>
+                        <div class="uml-name">Silla</div>
+                        <div class="uml-methods">
+                            +getName(): String<br>
+                            +getStyle(): String<br>
+                            +getMaterial(): String<br>
+                            +getDescription(): String
+                        </div>
+                    </div>
+                    <div class="uml-box uml-interface">
+                        <div class="uml-stereotype">«interface»</div>
+                        <div class="uml-name">Mesa</div>
+                        <div class="uml-methods">
+                            +getName(): String<br>
+                            +getStyle(): String<br>
+                            +getMaterial(): String<br>
+                            +getDescription(): String
+                        </div>
+                    </div>
+                    <div class="uml-box uml-interface">
+                        <div class="uml-stereotype">«interface»</div>
+                        <div class="uml-name">Lampara</div>
+                        <div class="uml-methods">
+                            +getName(): String<br>
+                            +getStyle(): String<br>
+                            +getMaterial(): String<br>
+                            +getDescription(): String
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Factory Interface -->
+                <div class="uml-row uml-factory-row">
+                    <div class="uml-connector-down"></div>
+                    <div class="uml-box uml-factory-interface">
+                        <div class="uml-stereotype">«interface»</div>
+                        <div class="uml-name">FurnitureFactory</div>
+                        <div class="uml-methods">
+                            +crearSilla(): Silla<br>
+                            +crearMesa(): Mesa<br>
+                            +crearLampara(): Lampara<br>
+                            +getEstilo(): String
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concrete Factories -->
+                <div class="uml-row uml-concretes">
+                    <div class="uml-box uml-concrete modern-glow">
+                        <div class="uml-name">ModernFactory</div>
+                        <div class="uml-subtitle">Acero · Vidrio · Acrílico</div>
+                    </div>
+                    <div class="uml-box uml-concrete rustic-glow">
+                        <div class="uml-name">RusticFactory</div>
+                        <div class="uml-subtitle">Madera · Mimbre · Cerámica</div>
+                    </div>
+                    <div class="uml-box uml-concrete industrial-glow">
+                        <div class="uml-name">IndustrialFactory</div>
+                        <div class="uml-subtitle">Hierro · Hormigón · Metal</div>
+                    </div>
+                </div>
+
+                <!-- AI Agent -->
+                <div class="uml-row uml-ai-row">
+                    <div class="uml-box uml-ai">
+                        <div class="uml-stereotype">«AI Agent»</div>
+                        <div class="uml-name">AIDesignAgent</div>
+                        <div class="uml-methods">
+                            +disenarMuebles(): JSON<br>
+                            -consultarIA(): String<br>
+                            -seleccionarFabrica(): FurnitureFactory
+                        </div>
+                        <div class="uml-badge">Groq API · LLaMA 3.3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Footer                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Furniture Design Studio — Patrón Abstract Factory con Agente IA</p>
+            <p class="footer-sub">Patrones de Software · Cuarto Semestre · 2026</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
